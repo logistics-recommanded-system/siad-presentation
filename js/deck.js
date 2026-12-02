@@ -10,6 +10,7 @@ import '@fontsource/cairo/600.css'
 import '@fontsource/cairo/800.css'
 import '../css/qafila-theme.css'
 import { initFx } from './qafila-fx.js'
+import { initPipeline } from './pipeline.js'
 
 const deck = new Reveal({
   width: 1920,
@@ -28,5 +29,8 @@ const deck = new Reveal({
   plugins: [Notes],
 })
 
-deck.initialize().then(() => initFx(deck))
 window.deck = deck
+deck.initialize().then(() => {
+  initPipeline()
+  initFx(deck)
+})
