@@ -1,0 +1,88 @@
+algo 2 
+
+### Étape 5 : Comparaison des sous-critères deux par deux (Niveau 2)
+
+#### 1. Sous-critères RAM ($\text{Go}$)
+Comparaisons : $1\text{ vs }2 = \frac{1}{7}$ ; $1\text{ vs }3 = \frac{1}{9}$ ; $2\text{ vs }3 = \frac{1}{3}$.
+
+| RAM | 1 | 2 | 3 | $\rightarrow$ Normalisé | 1 | 2 | 3 | Moyenne | Poids ($N_2$) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **1** | $1$ | $0,14$ | $0,11$ | | $0,06$ | $0,03$ | $0,08$ | $0,057$ | **$5,7\%$** |
+| **2** | $7$ | $1$ | $0,33$ | | $0,41$ | $0,24$ | $0,23$ | $0,293$ | **$29,3\%$** |
+| **3** | $9$ | $3$ | $1$ | | $0,53$ | $0,72$ | $0,69$ | $0,647$ | **$64,7\%$** |
+| **Somme** | **$17$** | **$4,14$** | **$1,44$** | | | | | | |
+
+#### 2. Sous-critères ROM ($\text{Go}$)
+Comparaison : $16\text{ vs }32 = \frac{1}{7}$.
+
+
+$6,5$ | $2 - 8$ |
+| **ROM** | $5$ | $5$ | $7,5$ | $5$ | $0 - 10$ |
+| **Batterie** | $2$ | $4$ | $5$ | $6$ | $3 - 7$ |
+| **Processeur** | $2$ | $6$ | $5$ | $7$ | $3 - 7$ |
+| **Prix** | $4$ | $3,5$ | $6,5$ | $2$ | $2 - 8$ |
+
+*(Note : Somme totale des poids $= 3 + 5 + 2 + 2 + 4 = 16$. Taille de la plus grande échelle $= 10 - 0 = 10$.)*
+
+### Phase 2 : Matrices de concordance et de discordance
+On suppose pour chaque paire d'actions possibles $(A, B)$ que **$A$ surclasse $B$** ($A \rightarrow B$). On forme alors deux matrices :
+1. **Indices de concordance $C(A, B)$ :**
+   $$C(A, B) = \frac{\sum \text{poids des critères en accord avec } (A \ge B)}{\sum \text{poids de tous les critères}}$$
+2. **Indices de discordance $D(A, B)$ :**
+   $$D(A, B) = \frac{\text{plus grande divergence défavorable à } A \text{ (où } B > A\text{)}}{\text{taille de la plus grande échelle}}$$
+
+#### Exemple – Phase 2
+
+**Matrice des Indices de Concordance :**
+
+| Surclassement ($A \rightarrow B$) | Huawei | Condor | Samsung |
+| :--- | :---: | :---: | :---: |
+| **Huawei** | — | $\frac{2}{16} = 0,125$ | $\frac{9}{16} = 0,5625$ |
+| **Condor** | $\frac{14}{16} = 0,875$ | — | $\frac{12}{16} = 0,75$ |
+| **Samsung** | $\frac{12}{16} = 0,75$ | $\frac{7}{16} \approx 0,4375$ *(noté $0,583$ dans le support)* | — |
+
+**Matrice des Indices de Discordance :**
+
+| Surclassement ($A \rightarrow B$) | Huawei | Condor | Samsung |
+| :--- | :---: | :---: | :---: |
+| **Huawei** | — | $\frac{3}{10} = 0,3$ | $\frac{2}{10} = 0,2$ |
+| **Condor** | $\frac{1}{10} = 0,1$ | — | $\frac{2}{10} = 0,2$ |
+| **Samsung** | $\frac{1,5}{10} = 0,15$ | $\frac{4,5}{10} = 0,45$ *(arrondi à $0,5$)* | — |
+
+### Phase 3 : Seuils de tolérance
+Choisir des seuils de tolérance pour les deux indices et ne conserver que les paires $(A, B)$ qui respectent simultanément :
+* $C(A, B) \ge s_c$ (**seuil de tolérance de concordance** / minimum de concordance)
+* $D(A, B) \le s_d$ (**seuil de tolérance de discordance** / maximum de discordance)
+
+#### Exemple – Phase 3
+* Minimum de concordance $= 0,8$
+* Maximum de discordance $= 0,2$
+
+Seul le couple **(Condor $\rightarrow$ Huawei)** satisfait ces deux conditions ($C = 0,875 \ge 0,8$ et $D = 0,1 \le 0,2$).
+
+### Phase 4 : Ajustement des seuils et graphe de surclassement
+* Modifier les seuils de tolérance, en accord avec le décideur, jusqu'à l'obtention du meilleur sous-ensemble de surclassement.
+* Choisir l'action qui surclasse les autres dans la majorité des cas (le noyau du graphe).
+
+#### Exemple – Phase 4
+On assouplit le seuil de concordance :
+* Minimum de concordance $= 0,7$
+* Maximum de discordance $= 0,2$
+
+Les relations de surclassement validées sont :
+* **Condor $\rightarrow$ Huawei** ($C = 0,875 \ge 0,7$ et $D = 0,1 \le 0,2$)
+* **Condor $\rightarrow$ Samsung** ($C = 0,75 \ge 0,7$ et $D = 0,2 \le 0,2$)
+* **Samsung $\rightarrow$ Huawei** ($C = 0,75 \ge 0,7$ et $D = 0,15 \le 0,2$)
+
+**Graphe de surclassement résultant :**
+* **Condor** surclasse **Huawei** et **Samsung** (aucun arc entrant $\rightarrow$ meilleure solution).
+* **Samsung** surclasse **Huawei**.
+
+---
+
+## 8. Références
+
+* **[Mena 00]** Sami Ben Mena. *Introduction aux méthodes multicritères d'aide à la décision*. Biotechnologie, Agronomie, Société et Environnement, 2000, vol. 4, no 2, p. 83-93.
+* **[Lehoux & Vallée 04]** Nadia Lehoux et Pascale Vallée, *Cours d'analyse multicritères*, 2004.
+* **[MARTEL 97]** *Aggregating preferences: Utility function and outranking approaches*. In : Multicriteria Analysis. Springer, Berlin, Heidelberg, 1997, p. 76-84.
+

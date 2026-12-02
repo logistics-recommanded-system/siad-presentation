@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <link rel="icon" href="data:,">
+  <title>Qafila × SIAD · Multi-Criteria Decision Algorithms</title>
+  <script type="module" src="./js/deck.js"></script>
+</head>
+<body>
+  <div class="brand-mark"><span class="dot"></span><span>Qafila</span><span class="ar" lang="ar">قافلة</span><span class="muted" style="font-size:20px;font-weight:600">· SIAD / MCDA</span></div>
+  <div class="lang-switch"><span class="on">EN</span><a data-other="fr.html" href="fr.html">FR</a></div>
+  <div class="reveal"><div class="slides">
+
+  <!-- 01 BUSINESS PROBLEM & HERO -->
+  <section id="hero" data-background-color="#f6f8fa" data-background-image="assets/images/problem.jpg" data-background-opacity="0.12">
+    <div class="pad">
+      <div class="kicker bad" style="color:var(--bad)">SIAD Module · Business Problem &amp; Motivation</div>
+      <h1 style="font-size:84px;letter-spacing:-0.03em;margin-bottom:14px">Qafila <span class="accent">قافلة</span> — Freight Dispatch Under Conflicting Criteria</h1>
+      <p class="lead" style="margin-bottom:34px">Road freight in Algeria still relies on manual phone calls, WhatsApp, and Excel—causing massive time, cost, and empty-mile losses.</p>
+      <div class="grid g3">
+        <div class="kpi bad fragment"><b class="count">3–4 h</b><span>manual triage per wave of trucks</span></div>
+        <div class="kpi bad fragment"><b class="count">+20–35%</b><span>price premiums during peak weeks</span></div>
+        <div class="kpi warn fragment"><b class="count">50%</b><span>of North–South return trips run empty</span></div>
+      </div>
+      <div class="card fragment" style="margin-top:30px;padding:24px 32px;border-color:var(--accent)">
+        <p style="font-size:30px;color:var(--text)"><b>SIAD Research Question:</b> How can we model carrier &amp; order selection as a <b>Multi-Criteria Decision Analysis (MCDA)</b> problem and solve it deterministically in <b>≤ 30 ms</b>?</p>
+      </div>
+    </div>
+    <aside class="notes">Start directly with the business problem: 3-4h manual dispatch, +20-35% peak premiums, 50% empty backhauls. Frame this as a classic MCDA problem with conflicting criteria (Price vs Proximity vs Reputation vs Equipment vs ETA) solved by Qafila in milliseconds.</aside>
+  </section>
+
+  <!-- 02 TEAM & ACADEMIC CONTEXT -->
+  <section data-background-color="#f6f8fa">
+    <div class="pad">
+      <div class="kicker">ESI-SBA · 2025/2026 · SIAD Module</div>
+      <h2 style="font-size:66px">Team &amp; Academic Context.</h2>
+      <div class="team-grid">
+        <div class="member fragment"><div class="avatar">AA</div><b>Abdat Abderrahmane</b><span>Group 1</span></div>
+        <div class="member fragment"><div class="avatar">NY</div><b>Nourine Mohamed Yacine</b><span>Group 1</span></div>
+        <div class="member fragment"><div class="avatar">LM</div><b>Latrache Mossab</b><span>Group 1</span></div>
+        <div class="member fragment"><div class="avatar">SA</div><b>Sadaoui Mohamed Amine</b><span>Group 1</span></div>
+        <div class="member fragment"><div class="avatar">YI</div><b>Yagoub Mohammed Ikbal</b><span>Group 1</span></div>
+      </div>
+      <div class="supervisor fragment">
+        <div><span class="muted" style="font-size:24px;display:block">Academic Supervision</span><b>Dr. Amel Kahina NEMDILI</b></div>
+        <div class="chips" style="margin:0"><span>ADMC / MCDA</span><span>Qafila Engine</span></div>
+      </div>
+    </div>
+    <aside class="notes">Introduce Group 1 and thank Dr. Amel Kahina NEMDILI. Note that our implementation aligns directly with the SIAD TD (NEMDILI) on Multi-Criteria Decision Analysis.</aside>
+  </section>
+
+  <!-- 03 ADMC FORMALIZATION ON QAFILA -->
+  <section data-background-color="#f6f8fa">
+    <div class="pad">
+      <div class="kicker">From Business Problem to ADMC Model</div>
+      <h2 style="font-size:66px">Formalizing Qafila as a Decision Matrix.</h2>
+      <div class="row">
+        <div class="card col fragment">
+          <span class="tag">1. Actions &amp; Criteria (Vinke 89)</span>
+          <ul>
+            <li><b>Actions <code>A = {a₁, …, aₙ}</code>:</b> Candidate trucks, carrier bids, or open return orders</li>
+            <li><b>Criteria <code>g₁ … g₅</code>:</b> Conflicting dimensions with heterogeneous units (DZD, km, %, hours)</li>
+            <li><b>Family conditions:</b> Exhaustive, Coherent, Non-redundant</li>
+          </ul>
+        </div>
+        <div class="card card-blue col fragment">
+          <span class="tag">2. Performance Matrix (n × 5)</span>
+          <table class="compact matrix" style="margin-top:10px">
+            <thead><tr><th>Action</th><th>Price</th><th>Prox.</th><th>Reput.</th><th>Equip.</th><th>ETA</th></tr></thead>
+            <tbody>
+              <tr><td>a₁ (CR-104)</td><td>85k DZD</td><td>12 km</td><td>4.8 / 5</td><td>100%</td><td>25 min</td></tr>
+              <tr><td>a₂ (CR-219)</td><td>78k DZD</td><td>48 km</td><td>4.2 / 5</td><td>90%</td><td>55 min</td></tr>
+              <tr><td>a₃ (CR-882)</td><td>92k DZD</td><td>6 km</td><td>4.9 / 5</td><td>100%</td><td>15 min</td></tr>
+            </tbody>
+          </table>
+          <p class="small" style="margin-top:14px">No single carrier dominates all 5 criteria → <b>aggregation is required</b>.</p>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">Show how the TD concepts map 1:1 to Qafila: Actions A are trucks/bids/orders, Criteria g1..g5 have different units and conflict (cheapest vs closest vs best rated). Emphasize the 3 family conditions: exhaustivity, coherence, non-redundancy.</aside>
+  </section>
+
+  <!-- 04 AGGREGATION FAMILIES (+ VERTICAL: ELECTRE I & GOAL PROGRAMMING) -->
+  <section data-background-color="#f6f8fa">
+    <section data-background-color="#f6f8fa">
+      <div class="pad">
+        <div class="kicker">MCDA Taxonomy · Method Selection</div>
+        <h2 style="font-size:64px">Why Complete Aggregation?</h2>
+        <div class="grid g3">
+          <div class="card fragment" style="border:2.5px solid var(--accent)">
+            <span class="tag">Selected · Complete Aggregation</span>
+            <h3>WSM · WPM · TOPSIS · HYBRID</h3>
+            <ul>
+              <li>Reduces all 5 criteria into <b>one cardinal score (0–100)</b></li>
+              <li>Allows <b>total compensation</b> &amp; deterministic Top-K API ranking</li>
+            </ul>
+          </div>
+          <div class="card card-warn fragment">
+            <span class="tag">Excluded · Partial Aggregation</span>
+            <h3>ELECTRE I · PROMETHEE</h3>
+            <ul>
+              <li>Pairwise outranking graph (<code>A → B</code>)</li>
+              <li>Non-compensatory; yields a <b>kernel</b>, not a cardinal 0–100 Top-K list</li>
+            </ul>
+          </div>
+          <div class="card card-warn fragment">
+            <span class="tag">Excluded · Local Aggregation</span>
+            <h3>Goal Programming · STEM</h3>
+            <ul>
+              <li>Interactive search from an ideal target</li>
+              <li>Requires human-in-the-loop iteration, not stateless 23 ms API calls</li>
+            </ul>
+          </div>
+        </div>
+        <div><span class="down-hint">↓ Press Down for ELECTRE I &amp; Goal Programming deep-dives</span></div>
+      </div>
+      <aside class="notes">Explain the architectural decision from plan-mcda.md: Qafila's API must return a ranked Top-K list with 0-100 scores. Only Complete Aggregation guarantees a total preorder with cardinal scores. Press Down if the jury asks about ELECTRE I or Goal Programming.</aside>
+    </section>
+
+    <section data-background-color="#f6f8fa">
+      <div class="pad">
+        <div class="kicker">Theoretical Comparison <span class="v-badge">↓ Deep Dive · Partial Aggregation</span></div>
+        <h2 style="font-size:60px">ELECTRE I (Roy, 1968) — Outranking Graph.</h2>
+        <div class="row">
+          <div class="card col">
+            <span class="tag">Concordance &amp; Discordance</span>
+            <div class="formula">C(A,B) = Σ w<sub>j</sub> (A ≥ B) / Σ w<sub>j</sub> ≥ s<sub>c</sub></div>
+            <div class="formula blue">D(A,B) = max<sub>B&gt;A</sub>(g<sub>j</sub>(B) − g<sub>j</sub>(A)) / Δ<sub>max</sub> ≤ s<sub>d</sub></div>
+            <ul>
+              <li><b>TD Smartphone Example:</b> Condor → Huawei (<code>C = 0.875</code>, <code>D = 0.1</code>)</li>
+              <li>Relaxing <code>s_c = 0.7, s_d = 0.2</code> yields kernel: <b>Condor</b></li>
+            </ul>
+          </div>
+          <div class="card card-bad col">
+            <span class="tag">Why Not in Qafila API?</span>
+            <ul>
+              <li><b>No cardinal score:</b> Produces a directed graph, not a <code>0–100</code> score</li>
+              <li><b>Incomparability:</b> Two bids can be incomparable (no arc), breaking Top-K pagination</li>
+              <li><b>Interactive thresholds:</b> <code>s_c</code> and <code>s_d</code> require manual tuning per request</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">Walk through ELECTRE I formulas from algos 2.txt: concordance C(A,B) and discordance D(A,B) with the TD smartphone verification (Condor -> Huawei C=0.875, D=0.1). Explain clearly why it's excluded from Qafila's stateless Top-K API.</aside>
+    </section>
+
+    <section data-background-color="#f6f8fa">
+      <div class="pad">
+        <div class="kicker">Theoretical Comparison <span class="v-badge">↓ Deep Dive · Local Aggregation</span></div>
+        <h2 style="font-size:60px">Goal Programming (Ignizio, 1978) — Target Distance.</h2>
+        <div class="row">
+          <div class="card col">
+            <span class="tag">TD Smartphone Ideal Target</span>
+            <table class="compact matrix">
+              <thead><tr><th>Criterion</th><th>Huawei</th><th>Condor</th><th>Samsung</th><th>Ideal Goal</th></tr></thead>
+              <tbody>
+                <tr><td>RAM</td><td>5 (d=3)</td><td>6.5 (d=1.5)</td><td>6.5 (d=1.5)</td><td><b>8</b></td></tr>
+                <tr><td>ROM</td><td>5 (d=5)</td><td>7.5 (d=2.5)</td><td>5 (d=5)</td><td><b>10</b></td></tr>
+                <tr><td>Battery</td><td>4 (d=3)</td><td>5 (d=2)</td><td>6 (d=1)</td><td><b>7</b></td></tr>
+                <tr><td>CPU</td><td>6 (d=1)</td><td>5 (d=2)</td><td>7 (d=0)</td><td><b>7</b></td></tr>
+                <tr><td>Price</td><td>3.5 (d=4.5)</td><td>6.5 (d=1.5)</td><td>2 (d=6)</td><td><b>8</b></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card card-warn col">
+            <span class="tag">Why Not in Qafila API?</span>
+            <ul>
+              <li>Requires the dispatcher to specify exact <b>aspiration levels</b> for every shipment</li>
+              <li>Built for iterative human-machine negotiation, not automated batch ranking across 400 trucks</li>
+              <li><b>TOPSIS</b> already captures distance-to-ideal in a non-interactive, normalized <code>[0, 1]</code> space</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">Show the Goal Programming distance-to-ideal table from the TD and contrast it with TOPSIS, which gives us distance-to-ideal automatically without requiring manual goal levels per request.</aside>
+    </section>
+  </section>
+
+  <!-- 05 HARD GATES & NORMALIZATION (+ VERTICAL: NORMALIZATION MATH) -->
+  <section data-background-color="#f6f8fa">
+    <section data-background-color="#f6f8fa">
+      <div class="pad">
+        <div class="kicker">Qafila Decision Pipeline · Step 1</div>
+        <h2 style="font-size:64px">Hard Gates &amp; Score Normalization.</h2>
+        <div class="funnel">
+          <div class="fbar"><div class="n count">400</div><div class="bar" style="--i:0;width:82%">Raw fleet / bid candidates</div></div>
+          <div class="fbar"><div class="n">Gates</div><div class="bar" style="--i:1;width:58%">Payload · Reefer · Hazmat · Valid docs · Haversine geo-ring</div></div>
+          <div class="fbar"><div class="n count">10–40</div><div class="bar" style="--i:2;width:38%">Feasible candidates normalized to s<sub>k</sub> ∈ [0, 1]</div></div>
+          <div class="fbar"><div class="n">MCDA</div><div class="bar" style="--i:3;width:28%">AHP weights + Aggregation → Top-K / 100</div></div>
+        </div>
+        <p class="lead fragment" style="margin-top:26px">Hard constraints eliminate infeasible trucks <b>before</b> compensation—a cheap truck without a reefer never wins.</p>
+        <div><span class="down-hint">↓ Press Down for Benefit vs. Cost Normalization formulas</span></div>
+      </div>
+      <aside class="notes">Crucial SIAD insight: complete aggregation is compensatory, so non-negotiable constraints (capacity, cold-chain, valid insurance) MUST be enforced as Hard Gates first before normalizing into [0,1].</aside>
+    </section>
+
+    <section data-background-color="#f6f8fa">
+      <div class="pad">
+        <div class="kicker">Pipeline Step 1 <span class="v-badge">↓ Deep Dive · Normalization</span></div>
+        <h2 style="font-size:60px">Converting Heterogeneous Units to [0, 1].</h2>
+        <div class="row">
+          <div class="card col">
+            <span class="tag">Benefit Criteria (Maximize)</span>
+            <p>Applied to: <code>reputation</code>, <code>equipment</code>, <code>backhaul</code></p>
+            <div class="formula">s<sub>k</sub> = <span class="frac"><span>x<sub>k</sub> − x<sub>min</sub></span><span>x<sub>max</sub> − x<sub>min</sub></span></span> ∈ [0, 1]</div>
+            <p class="small">Higher rating, better equipment match, or stronger backhaul yield → closer to <b>1.0</b>.</p>
+          </div>
+          <div class="card card-blue col">
+            <span class="tag">Cost Criteria (Minimize)</span>
+            <p>Applied to: <code>price</code>, <code>proximity</code> (km), <code>eta</code>, <code>waiting</code></p>
+            <div class="formula blue">s<sub>k</sub> = <span class="frac"><span>x<sub>max</sub> − x<sub>k</sub></span><span>x<sub>max</sub> − x<sub>min</sub></span></span> ∈ [0, 1]</div>
+            <p class="small">Lower price, shorter distance, or faster ETA → closer to <b>1.0</b>.</p>
+          </div>
+        </div>
+        <div class="card fragment" style="margin-top:24px;padding:20px 30px">
+          <p style="font-size:26px"><b>WPM Zero-Collapse Guard:</b> Scores are clipped to <code>max(s<sub>k</sub>, ε)</code> with <code>ε &gt; 0</code> so a single <code>0.0</code> criterion does not collapse the entire product <code>Π s<sub>k</sub><sup>w<sub>k</sub></sup></code> to zero.</p>
+        </div>
+      </div>
+      <aside class="notes">Detail the exact min-max normalization for benefit vs cost criteria, and explain the epsilon clipping guard specifically required for WPM.</aside>
+    </section>
+  </section>
+
+  <!-- 06 AHP WEIGHTING (+ VERTICAL: AHP ALGORITHM & TD VERIFICATION) -->
+  <section data-background-color="#f6f8fa">
+    <section data-background-color="#f6f8fa">
+      <div class="pad">
+        <div class="kicker">Qafila Decision Pipeline · Step 2</div>
+        <h2 style="font-size:64px">Weighting with AHP (Saaty, 1971).</h2>
+        <p class="lead" style="margin-bottom:24px">Three weight sources per API request: <b>Presets</b>, <b>Custom weights</b>, or a live <b>5×5 AHP Pairwise Matrix</b>.</p>
+        <table class="compact matrix">
+          <thead><tr><th>Preset Profile</th><th>Price</th><th>Proximity</th><th>Reputation</th><th>Equipment</th><th>ETA</th></tr></thead>
+          <tbody>
+            <tr><td><code>BALANCED</code> (default)</td><td><b>0.30</b></td><td>0.25</td><td>0.20</td><td>0.15</td><td>0.10</td></tr>
+            <tr><td><code>COST_OPTIMIZER</code></td><td><b>0.50</b></td><td>0.15</td><td>0.15</td><td>0.10</td><td>0.10</td></tr>
+            <tr><td><code>EXPRESS_URGENT</code></td><td>0.10</td><td><b>0.35</b></td><td>0.20</td><td>0.10</td><td><b>0.25</b></td></tr>
+            <tr><td><code>HAZMAT_SECURITY</code></td><td>0.10</td><td>0.15</td><td><b>0.40</b></td><td><b>0.25</b></td><td>0.10</td></tr>
+          </tbody>
+        </table>
+        <div class="chip-row fragment">
+          <span>Σ w<sub>k</sub> = 1.0</span>
+          <span>Consistency Check: CR &lt; 0.10</span>
+          <span>Mutually exclusive: criteria_weights vs pairwise_matrix</span>
+        </div>
+        <div><span class="down-hint">↓ Press Down for AHP 5-step math &amp; TD Smartphone verification</span></div>
+      </div>
+      <aside class="notes">Present the 3 weight sources and the 4 domain presets. Highlight that Qafila now computes real AHP weights from a 5x5 pairwise matrix and enforces CR &lt; 0.10.</aside>
+    </section>
+
+    <section data-background-color="#f6f8fa">
+      <div class="pad">
+        <div class="kicker">Pipeline Step 2 <span class="v-badge">↓ Deep Dive · AHP Algorithm</span></div>
+        <h2 style="font-size:60px">From Pairwise Matrix to Validated Weights.</h2>
+        <div class="algo-flow">
+          <div class="algo-step active">1. Validate A (n×n, a<sub>ji</sub>=1/a<sub>ij</sub>)</div><span class="algo-arrow">→</span>
+          <div class="algo-step">2. Normalize Columns</div><span class="algo-arrow">→</span>
+          <div class="algo-step">3. Row Mean → w</div><span class="algo-arrow">→</span>
+          <div class="algo-step">4. λ<sub>max</sub>, CI, CR</div><span class="algo-arrow">→</span>
+          <div class="algo-step active">5. Reject if CR ≥ 0.10</div>
+        </div>
+        <div class="row" style="margin-top:16px">
+          <div class="card col">
+            <span class="tag">Saaty 1–9 Scale &amp; Consistency</span>
+            <div class="formula">CI = <span class="frac"><span>λ<sub>max</sub> − n</span><span>n − 1</span></span> &nbsp;&nbsp; CR = <span class="frac"><span>CI</span><span>RI<sub>n</sub></span></span> &lt; 0.10</div>
+            <ul>
+              <li><b>1:</b> Equal · <b>3:</b> Moderate · <b>5:</b> Strong · <b>7:</b> Very strong · <b>9:</b> Extreme</li>
+              <li>Replaces legacy preset check that always reported <code>CR ≈ 0</code></li>
+            </ul>
+          </div>
+          <div class="card card-blue col">
+            <span class="tag">API Contract (5×5 Matrix Order)</span>
+            <ul>
+              <li><code>rank-bids / rank-drivers / mobilize-surge</code>:<br><code>[price, proximity, reputation, equipment, eta]</code></li>
+              <li><code>rank-orders</code>:<br><code>[price, backhaul, waiting, proximity, reputation]</code></li>
+              <li>Returns <code>weights</code> + <code>ahp_consistency_ratio</code></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">Walk through the 5-step AHP implementation in backend/decisions/engine/mcda.py and presets.py. Emphasize that inconsistent matrices (CR >= 0.10) are rejected with HTTP 400/422.</aside>
+    </section>
+
+    <section data-background-color="#f6f8fa">
+      <div class="pad">
+        <div class="kicker">Pipeline Step 2 <span class="v-badge">↓ TD Verification · Smartphone Example</span></div>
+        <h2 style="font-size:60px">AHP Verified Against TD Matrix (N₁).</h2>
+        <div class="row">
+          <div class="card col">
+            <span class="tag">TD Pairwise Matrix (4×4)</span>
+            <table class="compact matrix">
+              <thead><tr><th>Criteria</th><th>RAM</th><th>ROM</th><th>Battery</th><th>CPU</th><th>Weight</th></tr></thead>
+              <tbody>
+                <tr><td>RAM</td><td>1</td><td>1/5</td><td>3</td><td>3</td><td><b>19.5%</b></td></tr>
+                <tr><td>ROM</td><td>5</td><td>1</td><td>7</td><td>7</td><td><b>64.5%</b></td></tr>
+                <tr><td>Battery</td><td>1/3</td><td>1/7</td><td>1</td><td>1</td><td><b>7.8%</b></td></tr>
+                <tr><td>CPU</td><td>1/3</td><td>1/7</td><td>1</td><td>1</td><td><b>7.8%</b></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card card-blue col">
+            <span class="tag">Automated Test Verification</span>
+            <ul>
+              <li>Tested in <code>test_mcda.py</code> &amp; <code>POST /v1/mcda/ahp</code></li>
+              <li>Output weights: <b>19.5% / 64.5% / 7.8% / 7.8%</b></li>
+              <li><b>CR &lt; 0.10</b> confirmed consistent</li>
+              <li>Inconsistent matrix test case confirmed rejected</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">Show the exact TD smartphone AHP matrix from algos: RAM/ROM/Battery/CPU -> 19.5 / 64.5 / 7.8 / 7.8%, verified by unit tests and the stateless /v1/mcda/ahp endpoint.</aside>
+    </section>
+  </section>
+
+  <!-- 07 COMPLETE AGGREGATION ENGINES (+ VERTICAL: WSM/WPM & TOPSIS/HYBRID) -->
+  <section data-background-color="#f6f8fa">
+    <section data-background-color="#f6f8fa">
+      <div class="pad">
+        <div class="kicker">Qafila Decision Pipeline · Step 3</div>
+        <h2 style="font-size:64px">Four Complete Aggregation Engines.</h2>
+        <div class="grid g2">
+          <div class="card fragment">
+            <span class="tag">WSM — Weighted Sum</span>
+            <div class="formula">S<sub>WSM</sub> = Σ w<sub>k</sub> · s<sub>k</sub></div>
+            <p>Linear additive utility. Fast, intuitive, full compensation between criteria.</p>
+          </div>
+          <div class="card card-blue fragment">
+            <span class="tag">WPM — Weighted Product</span>
+            <div class="formula blue">S<sub>WPM</sub> = Π (s<sub>k</sub>)<sup>w<sub>k</sub></sup></div>
+            <p>Multiplicative utility (Bridgman, 1922). Penalizes unbalanced candidates.</p>
+          </div>
+          <div class="card card-blue fragment">
+            <span class="tag">TOPSIS — Ideal Distance</span>
+            <div class="formula blue">C = D⁻ / (D⁺ + D⁻)</div>
+            <p>Closeness to fixed ideal (1) and anti-ideal (0). Prevents rank reversal.</p>
+          </div>
+          <div class="card fragment" style="border:2.5px solid var(--accent)">
+            <span class="tag">HYBRID — Default Engine</span>
+            <div class="formula">100 · (α·WSM + (1−α)·TOPSIS) − P<sub>rest</sub></div>
+            <p>Balances linear utility &amp; geometric closeness (<code>α = 0.5</code>) minus rest penalty.</p>
+          </div>
+        </div>
+        <div><span class="down-hint">↓ Press Down for WSM/WPM &amp; TOPSIS/HYBRID deep-dives</span></div>
+      </div>
+      <aside class="notes">Overview of all 4 selectable aggregation engines (selectable via the aggregation field in API and the RequestDock dropdown). All return scores on a 0-100 scale.</aside>
+    </section>
+
+    <section data-background-color="#f6f8fa">
+      <div class="pad">
+        <div class="kicker">Pipeline Step 3 <span class="v-badge">↓ Deep Dive · WSM vs. WPM</span></div>
+        <h2 style="font-size:60px">Additive vs. Multiplicative Compensation.</h2>
+        <div class="row">
+          <div class="card col">
+            <span class="tag">Why WPM Changes Rankings</span>
+            <ul>
+              <li><b>WSM:</b> A high score on one criterion can fully compensate a very poor score on another.</li>
+              <li><b>WPM:</b> Because criteria are multiplied, a single weak score drags the whole product down—rewarding <b>balanced</b> carriers.</li>
+            </ul>
+            <div class="formula" style="font-size:24px">s<sub>k</sub> ← max(s<sub>k</sub>, ε) &nbsp;→&nbsp; Score = 100 · Π s<sub>k</sub><sup>w<sub>k</sub></sup></div>
+          </div>
+          <div class="card card-blue col">
+            <span class="tag">TD Verification (Bridgman Example)</span>
+            <p style="margin-bottom:12px">Criteria scores: <b>Action 1</b> <code>[1, 5, 4, 4, 4]</code> vs <b>Action 2</b> <code>[4, 3, 4, 3, 3]</code></p>
+            <ul>
+              <li><b>WSM:</b> Action 1 = <b>18</b> &gt; Action 2 = <b>17</b> (Action 1 wins)</li>
+              <li><b>WPM:</b> Action 1 = <code>(1/5)(5/8)(4/8)(4/7)(4/7)</code> = <b>0.0204</b></li>
+              <li><b>WPM:</b> Action 2 = <code>(4/5)(3/8)(4/8)(3/7)(3/7)</code> = <b>0.0276</b> (<b>Action 2 wins!</b>)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">Highlight the classic TD insight: on the exact same data, WSM picks Action 1 (18 vs 17), while WPM picks Action 2 (0.0276 vs 0.0204) because Action 1 has a weak 1/5 on the first criterion.</aside>
+    </section>
+
+    <section data-background-color="#f6f8fa">
+      <div class="pad">
+        <div class="kicker">Pipeline Step 3 <span class="v-badge">↓ Deep Dive · TOPSIS &amp; HYBRID</span></div>
+        <h2 style="font-size:60px">Fixed-Ideal TOPSIS &amp; Rest-Aware HYBRID.</h2>
+        <div class="row">
+          <div class="card col">
+            <span class="tag">Rank-Reversal Protection</span>
+            <div class="formula">D⁺ = √Σ(s<sub>k</sub> − 1)² &nbsp;&nbsp; D⁻ = √Σ(s<sub>k</sub> − 0)²</div>
+            <div class="formula blue">C = <span class="frac"><span>D⁻</span><span>D⁺ + D⁻</span></span> ∈ [0, 1]</div>
+            <ul>
+              <li>Uses <b>fixed ideal (1)</b> &amp; <b>anti-ideal (0)</b> instead of dynamic batch extrema</li>
+              <li>Adding an inferior candidate <b>never reorders</b> the existing Top-K</li>
+            </ul>
+          </div>
+          <div class="card card-blue col">
+            <span class="tag">HYBRID Composite (Default)</span>
+            <div class="formula">Score = 100 · (0.5 · WSM + 0.5 · TOPSIS) − P<sub>rest</sub></div>
+            <ul>
+              <li>Combines additive utility (WSM) with geometric distance (TOPSIS)</li>
+              <li>Applies driver fatigue / <b>rest penalty</b> (<code>P<sub>rest</sub></code>) for safety compliance</li>
+              <li>Deterministic tie-breaking on score, proximity, and ID</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">Explain why Qafila keeps fixed ideal/anti-ideal points in TOPSIS (no rank reversal) and why HYBRID (alpha=0.5) remains the default production blend.</aside>
+    </section>
+  </section>
+
+  <!-- 08 FOUR QAFILA RANKING FLOWS (+ VERTICAL: SHIPPER VS CARRIER & SURGE) -->
+  <section data-background-color="#f6f8fa">
+    <section data-background-color="#f6f8fa">
+      <div class="pad">
+        <div class="kicker">Applied MCDA Across Qafila</div>
+        <h2 style="font-size:64px">One Engine, Four Ranking Flows.</h2>
+        <table class="compact" style="margin-top:14px">
+          <thead><tr><th>API Flow</th><th>What Is Ranked</th><th>5 Decision Criteria (Exact Matrix Order)</th></tr></thead>
+          <tbody>
+            <tr><td><code>rank-bids</code></td><td>Carrier bids on one order</td><td><code>price</code> · <code>proximity</code> · <code>reputation</code> · <code>equipment</code> · <code>eta</code></td></tr>
+            <tr><td><code>rank-drivers</code></td><td>Available drivers for a shipment</td><td><code>price</code> · <code>proximity</code> · <code>reputation</code> · <code>equipment</code> · <code>eta</code></td></tr>
+            <tr><td><code>mobilize-surge</code></td><td>7-day crisis convoy roster</td><td><code>price</code> · <code>proximity</code> · <code>reputation</code> · <code>equipment</code> · <code>eta</code></td></tr>
+            <tr><td><code>rank-orders</code></td><td>Open return loads for a driver</td><td><code>price</code> · <code>backhaul</code> · <code>waiting</code> · <code>proximity</code> · <code>reputation</code></td></tr>
+          </tbody>
+        </table>
+        <p class="lead fragment" style="margin-top:26px">All four flows accept <code>aggregation</code> (<code>HYBRID | WSM | WPM | TOPSIS</code>), <code>criteria_weights</code>, and <code>pairwise_matrix</code>.</p>
+        <div><span class="down-hint">↓ Press Down for Loop/Surge &amp; Full Driver Ranking Pipeline</span></div>
+      </div>
+      <aside class="notes">Show how the exact same MCDA engine powers all 4 business flows, including shipper-side and carrier-side decisions.</aside>
+    </section>
+
+    <section data-background-color="#f6f8fa">
+      <div class="pad">
+        <div class="kicker">4 Ranking Flows <span class="v-badge">↓ Deep Dive · Loop &amp; Surge</span></div>
+        <h2 style="font-size:60px">Solving Empty Returns &amp; Port Surges.</h2>
+        <div class="row">
+          <div class="card col">
+            <span class="tag">Qafila Loop · rank-orders (Carrier-Side)</span>
+            <p style="margin-bottom:14px">Flips criteria to maximize carrier net yield &amp; eliminate <b>50% empty backhauls</b>:</p>
+            <table class="compact matrix">
+              <thead><tr><th>Price/Rev</th><th>Backhaul</th><th>Waiting</th><th>Prox.</th><th>Shipper Pay</th></tr></thead>
+              <tbody><tr><td><b>0.40</b></td><td><b>0.25</b></td><td>0.15</td><td>0.10</td><td>0.10</td></tr></tbody>
+            </table>
+          </div>
+          <div class="card card-blue col">
+            <span class="tag">Qafila Surge · mobilize-surge (7-Day Roster)</span>
+            <ul>
+              <li><b>Step 1:</b> Scores drivers using the chosen MCDA method (<code>WSM/WPM/TOPSIS/HYBRID</code>)</li>
+              <li><b>Step 2:</b> Allocates top drivers into <b>ACTIVE</b> slots + <b>10–15% STANDBY</b> reserve</li>
+              <li><b>Breakdown recovery:</b> <code>surge-replacement</code> swaps in a standby unit immediately</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">Explain how rank-orders uses its own 5 carrier-centric weights (price 0.40, backhaul 0.25, waiting 0.15, proximity 0.10, reputation 0.10) and how mobilize-surge pairs MCDA ranking with ACTIVE/STANDBY roster allocation.</aside>
+    </section>
+
+    <section data-background-color="#f6f8fa">
+      <div class="pad">
+        <div class="kicker">4 Ranking Flows <span class="v-badge">↓ Deep Dive · End-to-End rank-drivers Pipeline</span></div>
+        <h2 style="font-size:56px">Full Driver Ranking Pipeline (<code>score_drivers</code>).</h2>
+        <div class="algo-flow">
+          <div class="algo-step active">1. Hard Gates<br><span class="small">driver_gate_result()</span></div><span class="algo-arrow">→</span>
+          <div class="algo-step">2. Normalize [N×5]<br><span class="small">[price, prox, rep, equip, eta]</span></div><span class="algo-arrow">→</span>
+          <div class="algo-step">3. Aggregate + Rest<br><span class="small">composite_scores() − P<sub>rest</sub></span></div><span class="algo-arrow">→</span>
+          <div class="algo-step active">4. Top-K &amp; Tie-Break<br><span class="small">argpartition + lexsort</span></div>
+        </div>
+        <div class="row" style="margin-top:14px">
+          <div class="card col">
+            <span class="tag">Step 1 · 9 Boolean Hard Gates</span>
+            <ul style="font-size:24px">
+              <li><b>Capacity:</b> <code>payload &lt; cargo</code> or <code>payload &gt; 1.8×cargo</code></li>
+              <li><b>Equipment / ADR / Temp:</b> bitmasks &amp; <code>[min_temp, max_temp]</code></li>
+              <li><b>HOS:</b> <code>hos + (deadhead + route_km) / 60 &gt; max_hos</code></li>
+              <li><b>Window &amp; Radius:</b> <code>free_at</code>, weekday, shift, <code>deadhead ≤ R</code></li>
+            </ul>
+          </div>
+          <div class="card card-blue col">
+            <span class="tag">Step 4 · O(N) Top-K &amp; Tie-Breaking</span>
+            <p style="margin-bottom:10px">Uses <code>np.argpartition</code> to isolate the top-K cutoff in <b>O(N)</b>, then <code>np.lexsort</code> with deterministic keys:</p>
+            <div class="formula blue" style="font-size:22px">(-composite, -proven_norm, -rating, deadhead_km, external_ref)</div>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">Walk through the exact 4-stage rank-drivers pipeline from backend/decisions/engine/scoring.py: 9 boolean hard gates, 5D normalization matrix, composite minus rest penalty, and O(N) argpartition + deterministic lexsort tie-breaking.</aside>
+    </section>
+
+    <section data-background-color="#f6f8fa">
+      <div class="pad">
+        <div class="kicker">4 Ranking Flows <span class="v-badge">↓ Deep Dive · Driver Criteria Formulas</span></div>
+        <h2 style="font-size:56px">Exact Calculation of the 5 Driver Criteria.</h2>
+        <div class="grid g2" style="gap:20px">
+          <div class="card" style="padding:24px 28px">
+            <span class="tag">1. Winsorized Price &amp; 2. Quadratic Proximity</span>
+            <div class="formula" style="font-size:21px;padding:12px 18px">s<sub>price</sub> = 1 − (clip(p, p<sub>5</sub>, p<sub>95</sub>) − p<sub>5</sub>) / (p<sub>95</sub> − p<sub>5</sub>)</div>
+            <div class="formula blue" style="font-size:21px;padding:12px 18px">s<sub>prox</sub> = max(0, 1 − (deadhead / radius)²)</div>
+            <p class="small">Outlier-safe price (×0.80 if &lt; 0.70×fair) + quadratic distance decay.</p>
+          </div>
+          <div class="card card-blue" style="padding:24px 28px">
+            <span class="tag">3. Bayesian Reputation</span>
+            <div class="formula blue" style="font-size:20px;padding:12px 18px">s<sub>rep</sub> = 0.45·<span class="frac"><span>rating−1</span><span>4</span></span> + 0.35·<span class="frac"><span>proven</span><span>proven+50</span></span> + 0.20·(1 − 0.6·late − 0.4·cancel)</div>
+            <p class="small">Balances star rating, experience volume, and 30-day reliability.</p>
+          </div>
+          <div class="card" style="padding:24px 28px">
+            <span class="tag">4. Equipment &amp; 5. Hyperbolic ETA</span>
+            <div class="formula" style="font-size:21px;padding:12px 18px">s<sub>equip</sub> = clamp(cargo_tons / max_payload_tons)</div>
+            <div class="formula" style="font-size:21px;padding:12px 18px">s<sub>eta</sub> = 1 / (1 + (eta_mins + port_dwell_mins) / 60)</div>
+          </div>
+          <div class="card card-warn" style="padding:24px 28px">
+            <span class="tag">Fatigue Guard · Rest Penalty</span>
+            <div class="formula warn" style="font-size:21px;padding:12px 18px">P<sub>rest</sub> = 15.0 × max(0, (8.0 − rest_hours) / 8.0)</div>
+            <p class="small">Deducts up to <b>15 points</b> from the 0–100 score if rest &lt; 8 hours.</p>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">Show the exact mathematical formulas from scoring.py for all 5 driver criteria plus the rest penalty deducted from the final 0-100 score.</aside>
+    </section>
+  </section>
+
+  <!-- 09 NUMERICAL WALKTHROUGH & STATELESS TD API -->
+  <section data-background-color="#f6f8fa">
+    <section data-background-color="#f6f8fa">
+      <div class="pad">
+        <div class="kicker">Worked Pipeline · Step 1: Alger → Oran (400 km, 18 t, R = 150 km, HOS ≤ 11 h)</div>
+        <h2 style="font-size:54px">Real 5-Driver Dataset &amp; Hard Gates.</h2>
+        <table class="compact matrix" style="margin-top:6px;font-size:21px">
+          <thead>
+            <tr>
+              <th>Driver</th><th>City</th><th>Price</th><th>Deadhead / ETA</th><th>Rating / Proven</th><th>Late / Cancel</th><th>Payload</th><th>HOS (Trip)</th><th>Rest</th><th>Gate Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>DRV-01</b></td><td>Blida</td><td>48,000</td><td>42 km / 42 m</td><td>4.8 / 120</td><td>2% / 0%</td><td>20 t</td><td>1.0 + 7.37 = 8.37 h</td><td>10 h</td><td class="good"><b>ELIGIBLE</b></td>
+            </tr>
+            <tr>
+              <td><b>DRV-02</b></td><td>Boumerdès</td><td>44,000</td><td>60 km / 60 m</td><td>4.3 / 45</td><td>8% / 2%</td><td>22 t</td><td>2.0 + 7.67 = 9.67 h</td><td>6 h</td><td class="good"><b>ELIGIBLE</b></td>
+            </tr>
+            <tr>
+              <td><b>DRV-03</b></td><td>Alger</td><td>56,000</td><td>15 km / 45 m</td><td>4.9 / 200</td><td>1% / 1%</td><td>30 t</td><td>0.5 + 6.92 = 7.42 h</td><td>12 h</td><td class="good"><b>ELIGIBLE</b></td>
+            </tr>
+            <tr>
+              <td><b>DRV-04</b></td><td>Tipaza</td><td>42,000</td><td>85 km / 85 m</td><td>3.9 / 15</td><td>15% / 5%</td><td>19 t</td><td>3.0 + 8.08 = <b>11.08 h</b></td><td>9 h</td><td class="bad"><b>HOS_EXCEEDED</b></td>
+            </tr>
+            <tr>
+              <td><b>DRV-05</b></td><td>Tizi Ouzou</td><td>40,000</td><td>110 km / 110 m</td><td>4.5 / 80</td><td>5% / 0%</td><td><b>15 t</b></td><td>1.0 + 8.50 = 9.50 h</td><td>10 h</td><td class="bad"><b>INSUFF_TONNAGE</b></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="grid g2" style="margin-top:18px;gap:20px">
+          <div class="card card-bad" style="padding:18px 24px">
+            <span class="tag">Hard Gate Filtering (driver_gate_result)</span>
+            <p style="font-size:23px"><b>DRV-04</b> exceeds <code>max_hos = 11.0 h</code> (11.08 h) and <b>DRV-05</b> has <code>15 t &lt; 18 t</code>. Oversize limit is <code>1.8 × 18 = 32.4 t</code> (DRV-03 at 30 t passes).</p>
+          </div>
+          <div class="card card-blue" style="padding:18px 24px">
+            <span class="tag">BALANCED Preset Weights</span>
+            <p style="font-size:23px"><code>w = (0.30<sub>price</sub>, 0.25<sub>prox</sub>, 0.20<sub>rep</sub>, 0.15<sub>equip</sub>, 0.10<sub>eta</sub>)</code>, <code>α = 0.5</code>. Note: <code>p5/p95</code> price bounds use all 5 ring candidates.</p>
+          </div>
+        </div>
+        <div><span class="down-hint">↓ Press Down for Step 2: [0, 1] Normalization &amp; Rest Penalty</span></div>
+      </div>
+      <aside class="notes">Step 1 of the worked example: 5 real-world Algerian drivers competing for an 18t Alger-to-Oran (400 km) shipment. DRV-04 is rejected by HOS_EXCEEDED (11.08h &gt; 11h) and DRV-05 by INSUFFICIENT_TONNAGE (15t &lt; 18t).</aside>
+    </section>
+
+    <section data-background-color="#f6f8fa">
+      <div class="pad">
+        <div class="kicker">Worked Pipeline <span class="v-badge">↓ Step 2 · Normalization to [0, 1] &amp; Fatigue Penalty</span></div>
+        <h2 style="font-size:54px">Converting Raw Attributes to <code>[0, 1]</code> Matrix.</h2>
+        <div class="card" style="padding:18px 24px;margin-bottom:16px">
+          <span class="tag">Worked Arithmetic for DRV-01 (p<sub>5</sub> = 40,400 DZD · p<sub>95</sub> = 54,400 DZD)</span>
+          <div class="grid g2" style="gap:14px;margin-top:8px">
+            <div style="font-size:22px;line-height:1.45">
+              • <b>Price:</b> <code>1 − (48000 − 40400) / (54400 − 40400) = <b>0.4571</b></code><br>
+              • <b>Proximity:</b> <code>1 − (42 / 150)² = <b>0.9216</b></code><br>
+              • <b>Equipment:</b> <code>min(1, 18 / 20) = <b>0.9000</b></code>
+            </div>
+            <div style="font-size:22px;line-height:1.45">
+              • <b>Reputation:</b> <code>0.45(0.9500) + 0.35(0.7059) + 0.20(0.9880) = <b>0.8722</b></code><br>
+              • <b>ETA:</b> <code>1 / (1 + 42 / 60) = <b>0.5882</b></code><br>
+              • <b>Rest Penalty:</b> <code>15 × max(0, (8 − 10)/8) = <b>0.00</b></code>
+            </div>
+          </div>
+        </div>
+        <table class="compact matrix" style="font-size:23px">
+          <thead>
+            <tr><th>Eligible Driver</th><th>Price (0.30)</th><th>Proximity (0.25)</th><th>Reputation (0.20)</th><th>Equipment (0.15)</th><th>ETA (0.10)</th><th>Rest Penalty</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>DRV-01</b> (Blida)</td><td><code>0.4571</code></td><td><code>0.9216</code></td><td><code>0.8722</code></td><td><code>0.9000</code></td><td><code>0.5882</code></td><td><code>0.00</code></td></tr>
+            <tr><td><b>DRV-02</b> (Boumerdès)</td><td><code>0.7429</code></td><td><code>0.8400</code></td><td><code>0.7258</code></td><td><code>0.8182</code></td><td><code>0.5000</code></td><td class="bad"><code>−3.75</code> <span class="small">(6h rest)</span></td></tr>
+            <tr><td><b>DRV-03</b> (Alger)</td><td class="bad"><code>0.0000</code> <span class="small">(&gt;p<sub>95</sub>)</span></td><td><code>0.9900</code></td><td><code>0.9167</code></td><td><code>0.6000</code></td><td><code>0.5714</code></td><td><code>0.00</code></td></tr>
+          </tbody>
+        </table>
+        <div><span class="down-hint">↓ Press Down for Step 3: WSM, WPM, TOPSIS &amp; HYBRID Ranking</span></div>
+      </div>
+      <aside class="notes">Step 2: Exact normalization arithmetic for DRV-01 and the resulting 3x5 decision matrix. Note DRV-03 exceeds p95 (56k > 54.4k) so price=0.0000, and DRV-02 gets a -3.75 fatigue penalty for having only 6h rest.</aside>
+    </section>
+
+    <section data-background-color="#f6f8fa">
+      <div class="pad">
+        <div class="kicker">Worked Pipeline <span class="v-badge">↓ Step 3 · Aggregation &amp; Rank Divergence</span></div>
+        <h2 style="font-size:52px">WSM vs. WPM vs. TOPSIS vs. HYBRID Ranking.</h2>
+        <div class="grid g2" style="gap:16px;margin-bottom:14px">
+          <div class="card" style="padding:16px 22px">
+            <span class="tag">WSM (Linear) &amp; WPM (Geometric)</span>
+            <p style="font-size:21px;line-height:1.4">
+              • <b>WSM:</b> <code>DRV-01 = 73.58</code>, <code>DRV-02 = 75.08 − 3.75 = 71.33</code>, <code>DRV-03 = 57.80</code><br>
+              • <b>WPM:</b> <code>DRV-02 = 74.36 − 3.75 = <b>70.61</b></code>, <code>DRV-01 = 70.37</code>, <code>DRV-03 = <b>0.17</b></code> <span class="small">(10<sup>−9</sup> floor!)</span>
+            </p>
+          </div>
+          <div class="card card-blue" style="padding:16px 22px">
+            <span class="tag">TOPSIS (D<sup>+</sup>, D<sup>−</sup>) &amp; HYBRID (α = 0.5)</span>
+            <p style="font-size:21px;line-height:1.4">
+              • <b>TOPSIS:</b> <code>DRV-01 = 1.725/(0.705+1.725) = <b>70.99</b></code>, <code>DRV-02 = 71.03 − 3.75 = 67.28</code><br>
+              • <b>HYBRID:</b> <code>DRV-01 = 0.5(73.58+70.99) = <b>72.29</b></code>, <code>DRV-02 = 73.05 − 3.75 = 69.30</code>
+            </p>
+          </div>
+        </div>
+        <table class="compact matrix" style="font-size:22px">
+          <thead>
+            <tr><th>Method</th><th>#1 Rank</th><th>#2 Rank</th><th>#3 Rank</th><th>Key Behavioral Takeaway</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>WSM</b></td><td class="good"><b>DRV-01</b> (73.58)</td><td>DRV-02 (71.33)</td><td>DRV-03 (57.80)</td><td>Rest penalty (−3.75) flips DRV-02 below DRV-01.</td></tr>
+            <tr><td><b>WPM</b></td><td class="good"><b>DRV-02</b> (70.61)</td><td>DRV-01 (70.37)</td><td class="bad">DRV-03 (0.17)</td><td>Non-compensatory: <code>s<sub>price</sub> = 0</code> collapses DRV-03.</td></tr>
+            <tr><td><b>TOPSIS</b></td><td class="good"><b>DRV-01</b> (70.99)</td><td>DRV-02 (67.28)</td><td>DRV-03 (57.67)</td><td>Rewards balanced proximity to ideal <code>(1,1,1,1,1)</code>.</td></tr>
+            <tr><td><b>HYBRID</b></td><td class="good"><b>DRV-01</b> (72.29)</td><td>DRV-02 (69.30)</td><td>DRV-03 (57.73)</td><td>Default: balances weighted priorities + geometric balance.</td></tr>
+          </tbody>
+        </table>
+        <div><span class="down-hint">↓ Press Down for Stateless TD Verification Endpoints (/v1/mcda)</span></div>
+      </div>
+      <aside class="notes">Step 3 compares all four complete-aggregation engines on the exact same normalized matrix. Notice two real insights: (1) DRV-03 collapses to 0.17 under WPM because price=0 hits the 1e-9 floor, and (2) the -3.75 rest penalty flips #1 from DRV-02 to DRV-01 in WSM, TOPSIS, and HYBRID, while DRV-02 stays #1 under WPM.</aside>
+    </section>
+
+    <section data-background-color="#f6f8fa">
+      <div class="pad">
+        <div class="kicker">API Verification <span class="v-badge">↓ Deep Dive · Stateless /v1/mcda</span></div>
+        <h2 style="font-size:60px">Stateless MCDA Calculator Endpoints.</h2>
+        <p class="lead" style="margin-bottom:24px">Built for direct verification of TD examples via Swagger <code>/docs</code>—zero database writes.</p>
+        <div class="grid g3">
+          <div class="card">
+            <span class="tag">POST /v1/mcda/ahp</span>
+            <p>Input: arbitrary <code>pairwise_matrix</code></p>
+            <p style="margin-top:10px">Returns: <code>weights</code>, <code>λmax</code>, <code>CI</code>, <code>CR</code>, and consistency boolean.</p>
+          </div>
+          <div class="card card-blue">
+            <span class="tag">POST /v1/mcda/wsm</span>
+            <p>Input: performance matrix + weights</p>
+            <p style="margin-top:10px">Returns: weighted sum scores (<code>0–100</code>) and ranked action indices.</p>
+          </div>
+          <div class="card card-blue">
+            <span class="tag">POST /v1/mcda/wpm</span>
+            <p>Input: performance matrix + weights</p>
+            <p style="margin-top:10px">Returns: weighted product scores and ranked action indices.</p>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">Mention the three stateless endpoints (/v1/mcda/ahp, /v1/mcda/wsm, /v1/mcda/wpm) added specifically so any TD matrix can be tested live in /docs.</aside>
+    </section>
+  </section>
+
+  <!-- 10 ARCHITECTURE, VALIDATION & CONCLUSION -->
+  <section data-background-color="#f6f8fa">
+    <div class="pad thanks-wrap">
+      <div class="kicker">Implementation &amp; Verification · Qafila × SIAD</div>
+      <h2 style="font-size:66px;margin-bottom:16px">Deterministic, Verified, Production-Ready.</h2>
+      <div class="grid g4" style="width:100%;margin-block:22px 30px">
+        <div class="card" style="text-align:start"><span class="tag">Engine</span><p><code>mcda.py</code>, <code>presets.py</code>, <code>scoring.py</code> — pure vectorized NumPy in <b>23.6 ms</b>.</p></div>
+        <div class="card" style="text-align:start"><span class="tag">UI Control</span><p>Single <b>Aggregation method</b> selector in <code>RequestDock.tsx</code>; scores shown <b>/ 100</b>.</p></div>
+        <div class="card" style="text-align:start"><span class="tag">Test Suite</span><p><code>test_mcda.py</code>, <code>test_mcda_api.py</code>, <code>test_scoring.py</code>, <code>test_services.py</code>.</p></div>
+        <div class="card" style="text-align:start"><span class="tag">Deployment</span><p>Dockerized FastAPI + PostgreSQL stack + French LaTeX report (<code>rapport_projet.tex</code>).</p></div>
+      </div>
+      <div class="thanks-sub">Thank you — Questions &amp; Live Demo?</div>
+      <div class="chips" style="justify-content:center;margin-top:0">
+        <span>Complete Aggregation Only</span>
+        <span>CR &lt; 0.10 Enforced</span>
+        <span>4 Ranking Flows</span>
+      </div>
+    </div>
+    <aside class="notes">Wrap up with the verified architecture: NumPy engine, single UI dropdown, full unit/API test coverage against the TD examples, and Dockerized setup. Invite questions from the jury.</aside>
+  </section>
+
+  </div></div>
+</body>
+</html>

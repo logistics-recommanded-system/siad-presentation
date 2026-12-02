@@ -1,0 +1,533 @@
+# Travaux Dirigés : Méthodes d'Analyse Multicritères
+**ESI-SBA – 2025/2026 | NEMDILI**
+
+---
+
+## 1. Aide à la décision multicritère (ADMC)
+
+L'ADMC vise la résolution des problèmes avec plusieurs alternatives et en considérant plusieurs critères de décision simultanément. Ces derniers sont souvent conflictuels entre eux et d'importances inégales.
+
+> *"L'analyse multicritère est une approche constructive visant à fournir des outils permettant de progresser dans la résolution d'un problème où plusieurs points de vue, souvent contradictoires, doivent être pris en compte."* — **[VINKE 89]**
+
+**Objectif :** Attribuer au décideur des outils dans le but de l'aider à résoudre des problèmes où plusieurs points de vue (critères), souvent contradictoires, doivent être pris en compte.
+
+---
+
+## 2. Concepts fondamentaux
+
+* **Action :** Une action $a$ désigne tout simplement une des solutions envisageables pour la problématique traitée. Les actions appartiennent à un ensemble dénoté par $A$ :
+  $$A = \{a_1, \dots, a_n\}$$
+* **Critère :** Une expression qualitative ou quantitative qui permet d'examiner les actions et de les évaluer.
+  > *"Une fonction $g$, définie dans $A$, prenant ses valeurs dans un ensemble totalement ordonné et représentant les préférences du décideur selon un certain point de vue."* — **[VINKE 89]**
+
+### Matrice de Performance ($n \times m$)
+
+| Actions \ Critères | $g_0$ | $g_1$ | $\dots$ | $g_j$ | $\dots$ | $g_m$ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Action $a_0$** | $1.00$ | $0.68$ | $\dots$ | $g_j(a_0)$ | $\dots$ | $0.92$ |
+| **Action $a_1$** | $1.00$ | $0.45$ | $\dots$ | $g_j(a_1)$ | $\dots$ | $0.91$ |
+| $\vdots$ | $\vdots$ | $\vdots$ | $\ddots$ | $\vdots$ | $\ddots$ | $\vdots$ |
+| **Action $a_i$** | $\dots$ | $\dots$ | $\dots$ | $g_j(a_i)$ | $\dots$ | $\dots$ |
+| $\vdots$ | $\vdots$ | $\vdots$ | $\ddots$ | $\vdots$ | $\ddots$ | $\vdots$ |
+| **Action $a_n$** | $0.64$ | $0.81$ | $\dots$ | $g_j(a_n)$ | $\dots$ | $0.78$ |
+
+---
+
+## 3. Exemple introductif : Quel est le meilleur téléphone à acheter ?
+
+### Données brutes des alternatives
+
+| Caractéristique | Nexus 5 | Huawei GR5 | Condor A8 | Oppo A37 | Samsung J7-prime | Doogee X5 max S |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Année** | 2013 | 2016 | 2016 | 2016 | 2016 | 2017 |
+| **Densité écran (ppi)** | 445 | 401 | 401 | 294 | 401 | 259 |
+| **RAM (Go)** | 2 | 2 | 3 | 2 | 3 | 1 |
+| **ROM (Go)** | 16 | 16 | 32 | 16 | 16 | 8 |
+| **SD-card** | Non | Oui | Oui | Oui | Oui | Oui |
+| **Batterie ($\text{mAh}$)** | 2300 | 3000 | 3150 | 2630 | 3300 | 4000 |
+| **Processeur ($\text{GHz}$)** | $4 \times 2,3$ | $4 \times 1,5 + 4 \times 1,2$ | $8 \times 1,3$ | $4 \times 1,2$ | $8 \times 1,6$ | $4 \times 1,3$ |
+| **Prix (DA)** | 29500 | 34800 | 27000 | 24900 | 42000 | 14000 |
+| **Poids (g)** | 130 | 158 | 166 | 136 | 167 | 180 |
+| **Dual SIM** | Non | Oui | Oui | Oui | Oui | Oui |
+
+### Normalisation sur une échelle de 1 à 5
+
+| Critères | Valeur min | Valeur max |
+| :--- | :---: | :---: |
+| **Année** | 2013 | 2017 |
+| **Densité écran (ppi)** | 259 | 445 |
+| **RAM (Go)** | 1 | 3 |
+| **ROM (Go)** | 8 | 32 |
+| **SD-card** | non | oui |
+| **Batterie ($\text{mAh}$)** | 2300 | 4000 |
+| **Processeur ($\text{GHz}$)** | $4,8$ | $12,8$ |
+| **Prix (DA)** | 14000 | 42000 |
+| **Poids (g)** | 130 | 180 |
+| **Dual SIM** | non | oui |
+
+### Attribution des notes normalisées (sans pondération)
+
+| Critères | Nexus 5 | Huawei GR5 | Condor A8 | Oppo A37 | Samsung J7-prime | Doogee X5 max S |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Année** | 1 | 4 | 4 | 4 | 4 | 5 |
+| **Densité écran** | 5 | 4 | 4 | 2 | 4 | 1 |
+| **RAM** | 3 | 3 | 5 | 3 | 5 | 1 |
+| **ROM** | 3 | 3 | 5 | 3 | 3 | 1 |
+| **SD-card** | 0 | 5 | 5 | 5 | 5 | 5 |
+| **Batterie** | 1 | 3 | 3 | 2 | 4 | 5 |
+| **Processeur** | 3 | 4 | 4 | 1 | 5 | 2 |
+| **Prix** | 3 | 2 | 3 | 4 | 1 | 5 |
+| **Poids** | 5 | 3 | 2 | 4 | 2 | 1 |
+| **Dual SIM** | 0 | 5 | 5 | 5 | 5 | 5 |
+| **Total** | **24** | **36** | **40** | **33** | **38** | **31** |
+| **Classement 1** | **6** | **3** | **1** | **4** |
+**2** | **5** |
+
+### Exemple de pondération (Pondération 1)
+
+On demande au décideur d'attribuer des coefficients aux critères :
+
+| Critères | Coefficient |
+| :--- | :---: |
+| **Année** | 2 |
+| **Densité écran** | 5 |
+| **RAM** | 3 |
+| **ROM** | 5 |
+| **SD-card** | 2 |
+| **Batterie** | 2 |
+| **Processeur** | 2 |
+| **Prix** | 4 |
+| **Poids** | 1 |
+| **Dual SIM** | 1 |
+
+#### Calcul des valeurs pondérées et classement 2
+
+| Critères | Coeff. | Nexus 5 | Huawei GR5 | Condor A8 | Oppo A37 | Samsung J7-prime | Doogee X5 max S |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Année** | 2 | 2 | 8 | 8 | 8 | 8 | 10 |
+| **Densité écran** | 5 | 25 | 20 | 20 | 10 | 20 | 5 |
+| **RAM** | 3 | 9 | 9 | 15 | 9 | 15 | 3 |
+| **ROM** | 5 | 15 | 15 | 25 | 15 | 15 | 5 |
+| **SD-card** | 2 | 0 | 10 | 10 | 10 | 10 | 10 |
+| **Batterie** | 2 | 2 | 6 | 6 | 4 | 8 | 10 |
+| **Processeur** | 2 | 6 | 8 | 8 | 2 | 10 | 4 |
+| **Prix** | 4 | 12 | 8 | 12 | 16 | 4 | 20 |
+| **Poids** | 1 | 5 | 3 | 2 | 4 | 2 | 1 |
+| **Dual SIM** | 1 | 0 | 5 | 5 | 5 | 5 | 5 |
+| **Total pondéré** | — | **76** | **92** | **111** | **83** | **97** | **73** |
+| **Classement 2** | — | **5** | **3** | **1** | **4** | **2** | **6** |
+| **Classement 1** | — | **6** | **3** | **1** | **4** | **2** | **5** |
+
+### Nouvelle pondération (Pondération 2)
+
+| Critères | Coeff. | Nexus 5 | Huawei GR5 | Condor A8 | Oppo A37 | Samsung J7-prime | Doogee X5 max S |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Année** | 1 | 1 | 4 | 4 | 4 | 4 | 5 |
+| **Densité écran** | 5 | 25 | 20 | 20 | 10 | 20 | 5 |
+| **RAM** | 3 | 9 | 9 | 15 | 9 | 15 | 3 |
+| **ROM** | 5 | 15 | 15 | 25 | 15 | 15 | 5 |
+| **SD-card** | 1 | 0 | 5 | 5 | 5 | 5 | 5 |
+| **Batterie** | 2 | 2 | 6 | 6 | 4 | 8 | 10 |
+| **Processeur** | 2 | 6 | 8 | 8 | 2 | 10 | 4 |
+| **Prix** | 1 | 3 | 2 | 3 | 4 | 1 | 5 |
+| **Poids** | 2 | 10 | 6 | 4 | 8 | 4 | 2 |
+| **Dual SIM** | 1 | 0 | 5 | 5 | 5 | 5 | 5 |
+| **Total pondéré** | — | **71** | **80** | **95** | **66** | **87** | **49** |
+| **Classement 3** | — | **4** | **3** | **1** | **5** | **2** | **6** |
+| **Classement 2** | — | **5** | **3** | **1** | **4** | **2** | **6** |
+| **Classement 1** | — | **6** | **3** | **1** | **4** | **2** | **5** |
+
+---
+
+## 4. Remarques et Modélisation des préférences
+
+### Remarques générales
+* Les critères ont souvent des unités différentes.
+* La comparaison de critères multiples est difficile.
+* Le choix de la meilleure décision est subjectif par rapport à l'importance du critère et la vision du décideur.
+* La notation des décisions peut être améliorée par la pondération du modèle d'évaluation, mais **comment avoir une bonne pondération ?**
+* Faire un meilleur choix est le rôle du décideur qui peut facilement être dépassé lorsqu'il se retrouve devant un grand nombre de critères contradictoires.
+
+### Rôle des méthodes d'analyse multicritères
+Plusieurs méthodes d'analyse existent, chacune avec ses variantes et améliorations. Elles permettent de faciliter le choix en :
+* Quantifiant des données qualitatives ;
+* Réduisant le nombre de choix envisageables ;
+* Classant les différentes actions possibles suivant les préférences du décideur ;
+* Agrégeant les évaluations de chaque critère pour aider le décideur à comparer les différentes actions possibles.
+
+### Étapes de la modélisation des préférences
+La modélisation des préférences du décideur passe par quatre grandes étapes :
+1. Définir la liste des actions potentielles.
+2. Définir la liste des critères.
+3. Établir la matrice des performances : évaluer chaque action par rapport à chaque critère.
+4. Agréger les performances pour trouver les meilleures solutions.
+
+### Conditions sur la famille de critères
+Les critères doivent satisfaire les conditions suivantes :
+* **Exhaustivité :** Il s'agit de n'oublier aucun critère.
+* **Cohérence :** Il doit y avoir une cohérence entre les préférences locales de chaque critère et les préférences globales (i.e., si une action $a$ est égale à une action $b$ pour tous les critères sauf un où elle lui est supérieure, cela signifie que $a$ doit être
+globalement supérieure à $b$).
+* **Non-redondance :** Il ne doit pas y avoir de redondance entre les critères.
+
+---
+
+## 5. Types d'agrégation multicritère
+
+Considérons deux actions potentielles $a$ et $b$ ainsi que leurs performances respectives sur les $n$ critères considérés. Le plus souvent, $a$ sera meilleure que $b$ pour certains critères, et $b$ meilleure que $a$ pour d'autres. Trouver un jugement compréhensif constitue le **problème d'agrégation**.
+
+On retrouve trois types d'agrégations :
+1. **Agrégation complète** (réduction à un seul critère)
+2. **Agrégation partielle** (comparaison/surclassement deux à deux)
+3. **Agrégation locale** (jugement local interactif)
+
+### 5.1. Agrégation complète
+Il s'agit d'introduire toutes les performances dans une seule fonction d'agrégation ou d'utilité (le modèle de préférence s'exprime à travers une fonction unique), ce qui conduit à une **compensation totale** entre les critères.
+
+**Exemples de méthodes d'agrégation complète :**
+* **Méthode WSM (Weighted Sum Method ou Somme de notes) :**
+  * *Action 1 :* $1, 5, 4, 4, 4 \rightarrow \text{Somme} = 18$
+  * *Action 2 :* $4, 3, 4, 3, 3 \rightarrow \text{Somme} = 17$
+* **Méthode WPM (Weighted Product Method ou Multiplication de ratios) — (Percy Bridgman, 1922) :**
+  * *Action 1 :* $1, 5, 4, 4, 4 \rightarrow e_1 = \left(\frac{1}{5}\right) \times \left(\frac{5}{8}\right) \times \left(\frac{4}{8}\right) \times \left(\frac{4}{7}\right) \times \left(\frac{4}{7}\right) = 0,0204$
+  * *Action 2 :* $4, 3, 4, 3, 3 \rightarrow e_2 = \left(\frac{4}{5}\right) \times \left(\frac{3}{8}\right) \times \left(\frac{4}{8}\right) \times \left(\frac{3}{7}\right) \times \left(\frac{3}{7}\right) = 0,0276$
+* **Méthode AHP (Analytic Hierarchy Process) — (Thomas L. Saaty, 1971)**
+* **Méthode MAUT (Multi-Attribute Utility Theory) — (Ralph Keeney et Howard Raiffa, 1976)**
+
+### 5.2. Agrégation partielle
+La comparaison des actions deux à deux puis une synthèse des résultats de ces comparaisons est établie (la façon de synthétiser diffère selon les méthodes). Ces méthodes sont utiles lorsque :
+* Un critère au moins n'est pas quantitatif ;
+* Les unités des critères sont très hétérogènes et leur codage en une échelle commune est difficile.
+
+**Exemples de méthodes d'agrégation partielle :**
+* **ELECTRE I, II, III, IV** (B. Roy, 1968 et +)
+* **PROMÉTHÉE I et II** (J.-P. Brans, 1980)
+* **MELCHIOR** (J. P. Leclerc, 1984)
+
+### 5.3. Agrégation locale
+Les méthodes d'agrégation locale sont souvent très interactives avec les décideurs : on part d'une solution que l'on considère comme la meilleure et on regarde s'il y en a une meilleure.
+
+**Exemples de méthodes d'agrégation locale :**
+* **Méthode des cônes d'amélioration** (Geoffrion, Dyer, Feinberg, 1972)
+* **Goal Programming** (Ignizio, 1978)
+* **STEM** (Benayoun et Tergny, 1969)
+
+#### Focus : Méthode Goal Programming
+La méthode *Goal Programming* part d'une solution fictive optimale (but à atteindre) et cherche à trouver la solution réelle la moins distante.
+
+**Exemple simplifié (Performances vs Objectif idéal) :**
+
+| Critère | Huawei GR5 | Condor A8 | Samsung J7-prime | Objectif idéal (?) |
+| :--- | :---: | :---: | :---: | :---: |
+| **RAM** | $5$ | $6,5$ | $6,5$ | **$8$** |
+| **ROM** | $5$ | $7,5$ | $5$ | **$10$** |
+| **Batterie** | $4$ | $5$ | $6$ | **$7$** |
+| **Processeur** | $6$ | $5$ | $7$ | **$7$** |
+| **Prix** | $3,5$ | $6,5$ | $2$ | **$8$** |
+
+**Calcul des distances par rapport à l'objectif :**
+
+| Critère | Huawei GR5 | Condor A8 | Samsung J7-prime |
+| :--- | :---: | :---: | :---: |
+| **RAM** | $3$ | $1,5$ | $1,5$ |
+| **ROM** | $5$ | $2,5$ | $5$ |
+| **Batterie** | $3$ | $2$ | $1$ |
+| **Processeur** | $1$ | $2$ | $0$ |
+| **Prix** | $4,5$ | $1,5$ | $6$ |
+
+---
+
+## 6. Agrégation complète – Méthode AHP (Analytic Hierarchy Process)
+
+Développée par **Thomas L. Saaty (1971)**, la méthode AHP suit les étapes suivantes :
+1. Définir les objectifs, critères et alternatives.
+2. Décomposer le problème dans une structure hiérarchique.
+3. Comparer les critères deux par deux.
+4. Comparer les sous-critères deux par deux.
+5.ROM | 16 | 32 | $\rightarrow$ Normalisé | 16 | 32 | Moyenne | Poids ($N_2$) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **16** | $1$ | $0,14$ | | $0,125$ | $0,12$ | $0,123$ | **$12,3\%$** |
+| **32** | $7$ | $1$ | | $0,875$ | $0,88$ | $0,877$ | **$87,7\%$** |
+| **Somme** | **$8$** | **$1,14$** | | | | | |
+
+#### 3. Sous-critères Batterie ($\text{mAh}$)
+Comparaisons : $3000\text{ vs }3150 = \frac{1}{2}$ ; $3000\text{ vs }3300 = \frac{1}{3}$ ; $3150\text{ vs }3300 = \frac{1}{2}$.
+
+| Batterie | 3000 | 3150 | 3300 | $\rightarrow$ Normalisé | 3000 | 3150 | 3300 | Moyenne | Poids ($N_2$) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **3000** | $1$ | $0,5$ | $0,33$ | | $0,17$ | $0,14$ | $0,18$ | $0,163$ | **$16,3\%$** |
+| **3150** | $2$ | $1$ | $0,5$ | | $0,33$ | $0,29$ | $0,27$ | $0,297$ | **$29,7\%$** |
+| **3300** | $3$ | $2$ | $1$ | | $0,50$ | $0,57$ | $0,55$ | $0,540$ | **$54,0\%$** |
+| **Somme** | **$6$** | **$3,5$** | **$1,83$** | | | | | | |
+
+#### 4. Sous-critères Processeur ($\text{GHz}$)
+Comparaisons : $10,4\text{ vs }10,8 = \frac{1}{2}$ ; $10,4\text{ vs }12,8 = \frac{1}{5}$ ; $10,8\text{ vs }12,8 = \frac{1}{3}$.
+
+| Processeur | 10,4 | 10,8 | 12,8 | $\rightarrow$ Normalisé | 10,4 | 10,8 | 12,8 | Moyenne | Poids ($N_2$) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **10,4** | $1$ | $0,5$ | $0,2$ | | $0,125$ | $0,11$ | $0,13$ | $0,122$ | **$12,2\%$** |
+| **10,8** | $2$ | $1$ | $0,33$ | | $0,250$ | $0,22$ | $0,22$ | $0,230$ | **$23,0\%$** |
+| **12,8** | $5$ | $3$ | $1$ | | $0,625$ | $0,67$ | $0,65$ | $0,648$ | **$64,8\%$** |
+| **Somme** | **$8$** | **$4,5$** | **$1,53$** | | | | | | |
+
+### Étape 6 : Synthèse des poids globaux ($\text{Poids } N_1 \times \text{Poids } N_2$)
+
+| Critère | Poids $N_1$ | Sous-critère | Poids $N_2$ | Poids Global |
+| :--- | :---: | :--- | :---: | :---: |
+| **RAM** | $19,5\%$ | $1\text{ Go}$ | $5,7\%$ | **$1,1\%$** |
+| | | $2\text{ Go}$ | $29,3\%$ | **$5,7\%$** |
+| | | $3\text{ Go}$ | $64,7\%$ | **$12,6\%$** |
+| **ROM** | $64,5\%$ | $16\text{ Go}$ | $12,3\%$ | **$7,9\%$** |
+| | | $32\text{ Go}$ | $87,7\%$ | **$56,6\%$** |
+| **Batterie** | $7,8\%$ | $3000\text{ mAh}$ | $16,3\%$ | **$1,3\%$** |
+| | | $3150\text{ mAh}$ | $29,7\%$ | **$2,3\%$** |
+| | | $3300\text{ mAh}$ | $54,0\%$ | **$4,2\%$** |
+| **Processeur** | $7,8\%$ | $10,4\text{ GHz}$ | $12,2\%$ | **$1,0\%$** |
+| | | $10,8\text{ GHz}$ | $23,0\%$ | **$1,8\%$** |
+| | | $12,8\text{ GHz}$ | $64,8\%$ | **$5,1\%$** |
+
+### Étape 7 : Évaluation finale et classement des alternatives
+
+| Caractéristique | Huawei GR5 | Condor A8 | Samsung J7-prime |
+| :--- | :---: | :---: | :---: |
+| **RAM** | $5,7\%$ ($2\text{ Go}$) | $12,6\%$ ($3\text{ Go}$) | $12,6\%$ ($3\text{ Go}$) |
+| **ROM** | $7,9\%$ ($16\text{ Go}$) | $56,6\%$ ($32\text{ Go}$) | $7,9\%$ ($16\text{ Go}$) |
+| **Batterie** | $1,3\%$ ($3000\text{ mAh}$) | $2,3\%$ ($3150\text{ mAh}$) | $4,2\%$ ($3300\text{ mAh}$) |
+| **Processeur** | $1,8\%$ ($10,8\text{ GHz}$) | $1,0\%$ ($10,4\text{ GHz}$) | $5,1\%$ ($12,8\text{ GHz}$) |
+| **Total** | **$16,7\%$** | **$72,5\%$** | **$29,8\%$** |
+| **Classement** | **3ème** | **1ère** | **2ème** |
+
+---
+
+## 7. Agrégation partielle – Méthode ELECTRE I
+
+### Phase 1 : Préparation et échelles d'évaluation
+* Choisir les critères cohérents.
+* Attribuer des poids aux critères.
+* Évaluer les actions ou alternatives pour chaque critère.
+
+L'évaluation dans **ELECTRE I** se fait sur différentes échelles selon l'importance (le poids) du critère :
+* **Poids forts :** $[0 \quad 2 \quad 5 \quad 7,5 \quad 10]$ (Amplitude = $10$)
+* **Poids moyen :** $[2 \quad 3,5 \quad 5 \quad 6,5 \quad 8]$ (Amplitude = $6$)
+* **Poids faible :** $[3 \quad 4 \quad 5 \quad 6 \quad 7]$ (Amplitude = $4$)
+
+#### Exemple – Phase 1
+On conserve 5 critères de l'exemple des smartphones avec les poids initiaux et on applique les échelles correspondantes :
+
+| Critère | Poids | Huawei GR5 | Condor A8 | Samsung J7-prime | Échelle |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **RAM (Go)** | $3$ | $5$ | $6,5$ |
+ROM | 16 | 32 | $\rightarrow$ Normalisé | 16 | 32 | Moyenne | Poids ($N_2$) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **16** | $1$ | $0,14$ | | $0,125$ | $0,12$ | $0,123$ | **$12,3\%$** |
+| **32** | $7$ | $1$ | | $0,875$ | $0,88$ | $0,877$ | **$87,7\%$** |
+| **Somme** | **$8$** | **$1,14$** | | | | | |
+
+#### 3. Sous-critères Batterie ($\text{mAh}$)
+Comparaisons : $3000\text{ vs }3150 = \frac{1}{2}$ ; $3000\text{ vs }3300 = \frac{1}{3}$ ; $3150\text{ vs }3300 = \frac{1}{2}$.
+
+| Batterie | 3000 | 3150 | 3300 | $\rightarrow$ Normalisé | 3000 | 3150 | 3300 | Moyenne | Poids ($N_2$) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **3000** | $1$ | $0,5$ | $0,33$ | | $0,17$ | $0,14$ | $0,18$ | $0,163$ | **$16,3\%$** |
+| **3150** | $2$ | $1$ | $0,5$ | | $0,33$ | $0,29$ | $0,27$ | $0,297$ | **$29,7\%$** |
+| **3300** | $3$ | $2$ | $1$ | | $0,50$ | $0,57$ | $0,55$ | $0,540$ | **$54,0\%$** |
+| **Somme** | **$6$** | **$3,5$** | **$1,83$** | | | | | | |
+
+#### 4. Sous-critères Processeur ($\text{GHz}$)
+Comparaisons : $10,4\text{ vs }10,8 = \frac{1}{2}$ ; $10,4\text{ vs }12,8 = \frac{1}{5}$ ; $10,8\text{ vs }12,8 = \frac{1}{3}$.
+
+| Processeur | 10,4 | 10,8 | 12,8 | $\rightarrow$ Normalisé | 10,4 | 10,8 | 12,8 | Moyenne | Poids ($N_2$) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **10,4** | $1$ | $0,5$ | $0,2$ | | $0,125$ | $0,11$ | $0,13$ | $0,122$ | **$12,2\%$** |
+| **10,8** | $2$ | $1$ | $0,33$ | | $0,250$ | $0,22$ | $0,22$ | $0,230$ | **$23,0\%$** |
+| **12,8** | $5$ | $3$ | $1$ | | $0,625$ | $0,67$ | $0,65$ | $0,648$ | **$64,8\%$** |
+| **Somme** | **$8$** | **$4,5$** | **$1,53$** | | | | | | |
+
+### Étape 6 : Synthèse des poids globaux ($\text{Poids } N_1 \times \text{Poids } N_2$)
+
+| Critère | Poids $N_1$ | Sous-critère | Poids $N_2$ | Poids Global |
+| :--- | :---: | :--- | :---: | :---: |
+| **RAM** | $19,5\%$ | $1\text{ Go}$ | $5,7\%$ | **$1,1\%$** |
+| | | $2\text{ Go}$ | $29,3\%$ | **$5,7\%$** |
+| | | $3\text{ Go}$ | $64,7\%$ | **$12,6\%$** |
+| **ROM** | $64,5\%$ | $16\text{ Go}$ | $12,3\%$ | **$7,9\%$** |
+| | | $32\text{ Go}$ | $87,7\%$ | **$56,6\%$** |
+| **Batterie** | $7,8\%$ | $3000\text{ mAh}$ | $16,3\%$ | **$1,3\%$** |
+| | | $3150\text{ mAh}$ | $29,7\%$ | **$2,3\%$** |
+| | | $3300\text{ mAh}$ | $54,0\%$ | **$4,2\%$** |
+| **Processeur** | $7,8\%$ | $10,4\text{ GHz}$ | $12,2\%$ | **$1,0\%$** |
+| | | $10,8\text{ GHz}$ | $23,0\%$ | **$1,8\%$** |
+| | | $12,8\text{ GHz}$ | $64,8\%$ | **$5,1\%$** |
+
+### Étape 7 : Évaluation finale et classement des alternatives
+
+| Caractéristique | Huawei GR5 | Condor A8 | Samsung J7-prime |
+| :--- | :---: | :---: | :---: |
+| **RAM** | $5,7\%$ ($2\text{ Go}$) | $12,6\%$ ($3\text{ Go}$) | $12,6\%$ ($3\text{ Go}$) |
+| **ROM** | $7,9\%$ ($16\text{ Go}$) | $56,6\%$ ($32\text{ Go}$) | $7,9\%$ ($16\text{ Go}$) |
+| **Batterie** | $1,3\%$ ($3000\text{ mAh}$) | $2,3\%$ ($3150\text{ mAh}$) | $4,2\%$ ($3300\text{ mAh}$) |
+| **Processeur** | $1,8\%$ ($10,8\text{ GHz}$) | $1,0\%$ ($10,4\text{ GHz}$) | $5,1\%$ ($12,8\text{ GHz}$) |
+| **Total** | **$16,7\%$** | **$72,5\%$** | **$29,8\%$** |
+| **Classement** | **3ème** | **1ère** | **2ème** |
+
+---
+
+## 7. Agrégation partielle – Méthode ELECTRE I
+
+### Phase 1 : Préparation et échelles d'évaluation
+* Choisir les critères cohérents.
+* Attribuer des poids aux critères.
+* Évaluer les actions ou alternatives pour chaque critère.
+
+L'évaluation dans **ELECTRE I** se fait sur différentes échelles selon l'importance (le poids) du critère :
+* **Poids forts :** $[0 \quad 2 \quad 5 \quad 7,5 \quad 10]$ (Amplitude = $10$)
+* **Poids moyen :** $[2 \quad 3,5 \quad 5 \quad 6,5 \quad 8]$ (Amplitude = $6$)
+* **Poids faible :** $[3 \quad 4 \quad 5 \quad 6 \quad 7]$ (Amplitude = $4$)
+
+#### Exemple – Phase 1
+On conserve 5 critères de l'exemple des smartphones avec les poids initiaux et on applique les échelles correspondantes :
+
+| Critère | Poids | Huawei GR5 | Condor A8 | Samsung J7-prime | Échelle |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **RAM (Go)** | $3$ | $5$ | $6,5$ |
+ROM | 16 | 32 | $\rightarrow$ Normalisé | 16 | 32 | Moyenne | Poids ($N_2$) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **16** | $1$ | $0,14$ | | $0,125$ | $0,12$ | $0,123$ | **$12,3\%$** |
+| **32** | $7$ | $1$ | | $0,875$ | $0,88$ | $0,877$ | **$87,7\%$** |
+| **Somme** | **$8$** | **$1,14$** | | | | | |
+
+#### 3. Sous-critères Batterie ($\text{mAh}$)
+Comparaisons : $3000\text{ vs }3150 = \frac{1}{2}$ ; $3000\text{ vs }3300 = \frac{1}{3}$ ; $3150\text{ vs }3300 = \frac{1}{2}$.
+
+| Batterie | 3000 | 3150 | 3300 | $\rightarrow$ Normalisé | 3000 | 3150 | 3300 | Moyenne | Poids ($N_2$) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **3000** | $1$ | $0,5$ | $0,33$ | | $0,17$ | $0,14$ | $0,18$ | $0,163$ | **$16,3\%$** |
+| **3150** | $2$ | $1$ | $0,5$ | | $0,33$ | $0,29$ | $0,27$ | $0,297$ | **$29,7\%$** |
+| **3300** | $3$ | $2$ | $1$ | | $0,50$ | $0,57$ | $0,55$ | $0,540$ | **$54,0\%$** |
+| **Somme** | **$6$** | **$3,5$** | **$1,83$** | | | | | | |
+
+#### 4. Sous-critères Processeur ($\text{GHz}$)
+Comparaisons : $10,4\text{ vs }10,8 = \frac{1}{2}$ ; $10,4\text{ vs }12,8 = \frac{1}{5}$ ; $10,8\text{ vs }12,8 = \frac{1}{3}$.
+
+| Processeur | 10,4 | 10,8 | 12,8 | $\rightarrow$ Normalisé | 10,4 | 10,8 | 12,8 | Moyenne | Poids ($N_2$) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **10,4** | $1$ | $0,5$ | $0,2$ | | $0,125$ | $0,11$ | $0,13$ | $0,122$ | **$12,2\%$** |
+| **10,8** | $2$ | $1$ | $0,33$ | | $0,250$ | $0,22$ | $0,22$ | $0,230$ | **$23,0\%$** |
+| **12,8** | $5$ | $3$ | $1$ | | $0,625$ | $0,67$ | $0,65$ | $0,648$ | **$64,8\%$** |
+| **Somme** | **$8$** | **$4,5$** | **$1,53$** | | | | | | |
+
+### Étape 6 : Synthèse des poids globaux ($\text{Poids } N_1 \times \text{Poids } N_2$)
+
+| Critère | Poids $N_1$ | Sous-critère | Poids $N_2$ | Poids Global |
+| :--- | :---: | :--- | :---: | :---: |
+| **RAM** | $19,5\%$ | $1\text{ Go}$ | $5,7\%$ | **$1,1\%$** |
+| | | $2\text{ Go}$ | $29,3\%$ | **$5,7\%$** |
+| | | $3\text{ Go}$ | $64,7\%$ | **$12,6\%$** |
+| **ROM** | $64,5\%$ | $16\text{ Go}$ | $12,3\%$ | **$7,9\%$** |
+| | | $32\text{ Go}$ | $87,7\%$ | **$56,6\%$** |
+| **Batterie** | $7,8\%$ | $3000\text{ mAh}$ | $16,3\%$ | **$1,3\%$** |
+| | | $3150\text{ mAh}$ | $29,7\%$ | **$2,3\%$** |
+| | | $3300\text{ mAh}$ | $54,0\%$ | **$4,2\%$** |
+| **Processeur** | $7,8\%$ | $10,4\text{ GHz}$ | $12,2\%$ | **$1,0\%$** |
+| | | $10,8\text{ GHz}$ | $23,0\%$ | **$1,8\%$** |
+| | | $12,8\text{ GHz}$ | $64,8\%$ | **$5,1\%$** |
+
+### Étape 7 : Évaluation finale et classement des alternatives
+
+| Caractéristique | Huawei GR5 | Condor A8 | Samsung J7-prime |
+| :--- | :---: | :---: | :---: |
+| **RAM** | $5,7\%$ ($2\text{ Go}$) | $12,6\%$ ($3\text{ Go}$) | $12,6\%$ ($3\text{ Go}$) |
+| **ROM** | $7,9\%$ ($16\text{ Go}$) | $56,6\%$ ($32\text{ Go}$) | $7,9\%$ ($16\text{ Go}$) |
+| **Batterie** | $1,3\%$ ($3000\text{ mAh}$) | $2,3\%$ ($3150\text{ mAh}$) | $4,2\%$ ($3300\text{ mAh}$) |
+| **Processeur** | $1,8\%$ ($10,8\text{ GHz}$) | $1,0\%$ ($10,4\text{ GHz}$) | $5,1\%$ ($12,8\text{ GHz}$) |
+| **Total** | **$16,7\%$** | **$72,5\%$** | **$29,8\%$** |
+| **Classement** | **3ème** | **1ère** | **2ème** |
+
+---
+
+## 7. Agrégation partielle – Méthode ELECTRE I
+
+### Phase 1 : Préparation et échelles d'évaluation
+* Choisir les critères cohérents.
+* Attribuer des poids aux critères.
+* Évaluer les actions ou alternatives pour chaque critère.
+
+L'évaluation dans **ELECTRE I** se fait sur différentes échelles selon l'importance (le poids) du critère :
+* **Poids forts :** $[0 \quad 2 \quad 5 \quad 7,5 \quad 10]$ (Amplitude = $10$)
+* **Poids moyen :** $[2 \quad 3,5 \quad 5 \quad 6,5 \quad 8]$ (Amplitude = $6$)
+* **Poids faible :** $[3 \quad 4 \quad 5 \quad 6 \quad 7]$ (Amplitude = $4$)
+
+#### Exemple – Phase 1
+On conserve 5 critères de l'exemple des smartphones avec les poids initiaux et on applique les échelles correspondantes :
+
+| Critère | Poids | Huawei GR5 | Condor A8 | Samsung J7-prime | Échelle |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **RAM (Go)** | $3$ | $5$ | $6,5$ |
+Normaliser les poids des critères et sous-critères.
+6. Calculer les poids totaux pour chaque alternative.
+7. Comparer et classer les alternatives.
+
+### Étape 1 : Définition du problème
+* **Objectif :** Acheter un smartphone
+* **Critères et sous-critères :**
+  * **RAM :** $1\text{ Go}$ / $2\text{ Go}$ / $3\text{ Go}$
+  * **ROM :** $16\text{ Go}$ / $32\text{ Go}$
+  * **Batterie :** $3000\text{ mAh}$ / $3150\text{ mAh}$ / $3300\text{ mAh}$
+  * **Processeur :** $10,8\text{ GHz}$ / $10,4\text{ GHz}$ / $12,8\text{ GHz}$
+* **Alternatives :**
+  * **Huawei :** $2\text{ Go}$, $16\text{ Go}$, $3000\text{ mAh}$, $10,8\text{ GHz}$
+  * **Condor :** $3\text{ Go}$, $32\text{ Go}$, $3150\text{ mAh}$, $10,4\text{ GHz}$
+  * **Samsung :** $3\text{ Go}$, $16\text{ Go}$, $3300\text{ mAh}$, $12,8\text{ GHz}$
+
+### Étape 2 : Structure hiérarchique
+* **Niveau 0 (Objectif) :** Acheter un smartphone
+* **Niveau 1 (Critères) :** RAM, ROM, BATTERIE, PROCESSEUR
+* **Niveau 2 (Sous-critères / Valeurs des alternatives) :**
+  * *RAM :* $1\text{ Go}$, $2\text{ Go}$, $3\text{ Go}$
+  * *ROM :* $16\text{ Go}$, $32\text{ Go}$
+  * *BATTERIE :* $3000\text{ mAh}$, $3150\text{ mAh}$, $3300\text{ mAh}$
+  * *PROCESSEUR :* $10,4\text{ GHz}$, $10,8\text{ GHz}$, $12,8\text{ GHz}$
+
+### Étape 3 : Échelle de comparaison par paires (Saaty, 1980)
+Deux éléments $A$ et $B$ sont comparés sur une échelle de $1$ à $9$ :
+
+| Valeur | Définition |
+| :---: | :--- |
+| **1** | $A$ et $B$ sont d'importance équivalente |
+| **3** | $A$ est modérément plus important que $B$ |
+| **5** | $A$ est fortement plus important que $B$ |
+| **7** | $A$ est très fortement (ou de manière prouvée) plus important que $B$ |
+| **9** | $A$ est incontestablement plus important que $B$ |
+| **2, 4, 6, 8** | Valeurs de compromis (intermédiaires) |
+| **Inverses ($\frac{1}{3}, \frac{1}{5}, \dots$)** | Si $A$ a l'une des valeurs ci-dessus par rapport à $B$, alors $B$ a la valeur inverse par rapport à $A$ |
+
+### Étape 4 : Comparaison des critères deux par deux (Niveau 1)
+Préférences du décideur :
+* $\text{RAM vs ROM} = \frac{1}{5}$
+* $\text{RAM vs BATTERIE} = 3$
+* $\text{RAM vs PROCESSEUR} = 3$
+* $\text{ROM vs BATTERIE} = 7$
+* $\text{ROM vs PROCESSEUR} = 7$
+* $\text{BATTERIE vs PROCESSEUR} = 1$
+
+#### Matrice de comparaison et somme des colonnes (Niveau 1)
+
+| Critères | RAM | ROM | BATTERIE | PROCESSEUR |
+| :--- | :---: | :---: | :---: | :---: |
+| **RAM** | $1$ | $0,2$ ($\frac{1}{5}$) | $3$ | $3$ |
+| **ROM** | $5$ | $1$ | $7$ | $7$ |
+| **BATTERIE** | $0,33$ ($\frac{1}{3}$) | $0,14$ ($\frac{1}{7}$) | $1$ | $1$ |
+| **PROCESSEUR** | $0,33$ ($\frac{1}{3}$) | $0,14$ ($\frac{1}{7}$) | $1$ | $1$ |
+| **Somme** | **$6,67$** | **$1,49$** | **$12$** | **$12$** |
+
+#### Normalisation et calcul des poids (Moyenne par ligne)
+
+On divise chaque élément par la somme de sa colonne, puis on calcule la moyenne de chaque ligne :
+
+| Critères | RAM | ROM | BATTERIE | PROCESSEUR | Moyenne | Poids ($N_1$) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **RAM** | $0,15$ | $0,13$ | $0,25$ | $0,25$ | $0,195$ | **$19,5\%$** |
+| **ROM** | $0,75$ | $0,67$ | $0,58$ | $0,58$ | $0,645$ | **$64,5\%$** |
+| **BATTERIE** | $0,05$ | $0,10$ | $0,08$ | $0,08$ | $0,078$ | **$7,8\%$** |
+| **PROCESSEUR** | $0,05$ | $0,10$ | $0,08$ | $0,08$ | $0,078$ | **$7,8\%$** |
+
+

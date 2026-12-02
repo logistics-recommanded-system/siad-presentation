@@ -1,0 +1,18 @@
+{
+  "name": "qafila-siad-presentation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "vite --host 127.0.0.1 --port 8767",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 8768"
+  },
+  "dependencies": {
+    "reveal.js": "^5.2.1",
+    "@fontsource/space-grotesk": "^5.1.0",
+    "@fontsource/cairo": "^5.1.0"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0"
+  }
+}
