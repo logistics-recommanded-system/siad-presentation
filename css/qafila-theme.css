@@ -466,3 +466,69 @@ table.matrix td:first-child, table.matrix th:first-child { text-align: start; fo
   background: var(--accent-soft); border-color: var(--accent); color: var(--accent-strong);
 }
 .algo-arrow { font-size: 28px; font-weight: 700; color: var(--accent-strong); }
+
+/* === Pipeline rail (injected per pipeline slide by qafila-fx.js) === */
+.pipeline-rail {
+  position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 6px; z-index: 5; pointer-events: none;
+  padding: 6px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92); border: 1.5px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+.pipeline-rail span {
+  font-size: 18px; font-weight: 700; padding: 6px 16px; border-radius: 999px;
+  color: var(--muted); white-space: nowrap;
+}
+.pipeline-rail span.is-done { color: var(--accent-strong); background: var(--accent-soft); }
+.pipeline-rail span.is-current { color: #ffffff; background: var(--accent); box-shadow: 0 4px 12px rgba(5, 150, 105, 0.35); }
+html[dir='rtl'] .pipeline-rail { flex-direction: row-reverse; }
+
+/* === Worked-calculation helpers === */
+.calc { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 21px; line-height: 1.55; color: var(--text); direction: ltr; unicode-bidi: isolate; }
+.calc b { color: var(--accent-strong); }
+.calc .r { color: var(--bad); }
+.calc .k { color: var(--accent-2); }
+.method-card p, .method-card li { font-size: 23px !important; }
+.method-card li { margin-block: 6px !important; }
+.tight .card { padding: 20px 26px; }
+.tight .formula { font-size: 22px; padding: 10px 18px; margin-block: 8px; }
+.tight h2 { margin-block-end: 18px; }
+.pad.dense { padding: 110px 110px 86px; }
+table.tiny { font-size: 19px; }
+table.tiny th { font-size: 16px; padding: 8px 12px; }
+table.tiny td { padding: 8px 12px; }
+td.hit { background: var(--accent-soft); font-weight: 700; color: var(--accent-strong); }
+td.miss { background: var(--bad-soft); font-weight: 700; color: var(--bad); }
+.step-no { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 19px; font-weight: 700; margin-inline-end: 10px; vertical-align: middle; }
+
+/* === Interactive aggregation switcher === */
+.method-switcher { display: flex; flex-direction: column; gap: 14px; }
+.ms-buttons { display: flex; gap: 12px; }
+.ms-buttons button {
+  font: inherit; font-size: 22px; font-weight: 700; cursor: pointer;
+  padding: 10px 26px; border-radius: 999px;
+  border: 2px solid var(--line-accent); background: var(--surface); color: var(--accent-strong);
+  box-shadow: var(--shadow-sm);
+}
+.ms-buttons button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.ms-list { position: relative; display: flex; flex-direction: column; gap: 10px; }
+.ms-row {
+  display: grid; grid-template-columns: 54px 150px 1fr 110px; align-items: center; gap: 16px;
+  padding: 12px 20px; border-radius: 16px; background: var(--surface);
+  border: 1.5px solid var(--line); box-shadow: var(--shadow-sm);
+  transition: transform 0.6s cubic-bezier(.22, 1, .36, 1);
+}
+.ms-row:first-child { border-color: var(--accent); background: var(--accent-soft); }
+.ms-rank { font-size: 26px; font-weight: 700; color: var(--accent-strong); }
+.ms-name { font-size: 24px; font-weight: 700; }
+.ms-bar { height: 18px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.ms-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.6s cubic-bezier(.22, 1, .36, 1); }
+.ms-score { font-size: 26px; font-weight: 700; text-align: end; font-variant-numeric: tabular-nums; direction: ltr; }
+.ms-note { font-size: 21px; color: var(--muted); min-height: 30px; }
+.reduce-motion .ms-row, .reduce-motion .ms-bar i { transition: none !important; }
+
+/* Restore real sub/superscripts (reset.css flattens them) and brand fonts outside .reveal */
+.reveal sub, .reveal sup { font-size: 0.68em; line-height: 0; position: relative; vertical-align: baseline; }
+.reveal sup { top: -0.5em; }
+.reveal sub { bottom: -0.25em; }
+.brand-mark, .lang-switch { font-family: 'Space Grotesk', system-ui, sans-serif; }
